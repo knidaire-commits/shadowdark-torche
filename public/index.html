@@ -29,10 +29,17 @@
 <path d="M83 139 l13 -12 7 12 12 -16 8 15 15 -13 6 17" fill="none" stroke="#c6bba4" stroke-width="2" stroke-opacity=".7"/>
 <!-- flamme animée -->
 <g id="flameGroup"><g id="flameFlicker">
-<animateTransform attributeName="transform" type="rotate" values="-2 110 145;2.8 110 145;-1.4 110 145;3.2 110 145;-2 110 145" dur="1.7s" repeatCount="indefinite"/>
-<path id="outerFlame" d="M109 145 C74 115 91 69 113 20 C113 60 162 77 147 122 C139 146 122 159 109 145Z" fill="url(#flameBody)" stroke="#080807" stroke-width="6"/>
-<path d="M109 142 C87 113 107 83 117 61 C118 93 143 102 132 132 Q122 151 109 142Z" fill="url(#fire)" stroke="#292723" stroke-width="3"/>
-<path id="innerFlame" d="M112 137 C103 117 118 99 122 87 C125 111 137 119 126 137Z" fill="#fff8e6" stroke="#39362f" stroke-width="2"><animateTransform attributeName="transform" type="scale" values="1 1;1.08 .94;.96 1.05;1.05 .97;1 1" dur=".9s" repeatCount="indefinite" additive="sum"/></path>
+<!-- La flamme se déforme réellement : la pointe et les bords ondulent de façon irrégulière. -->
+<animateTransform attributeName="transform" type="rotate" values="-1.2 110 145;1.7 110 145;-.4 110 145;2.3 110 145;.2 110 145;-1.6 110 145" keyTimes="0;.17;.39;.61;.82;1" dur="2.65s" repeatCount="indefinite"/>
+<path id="outerFlame" d="M109 145 C74 115 91 69 113 20 C113 60 162 77 147 122 C139 146 122 159 109 145Z" fill="url(#flameBody)" stroke="#080807" stroke-width="6">
+ <animate attributeName="d" dur="2.65s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.18;.42;.67;.84;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" values="M109 145 C74 115 91 69 113 20 C113 60 162 77 147 122 C139 146 122 159 109 145Z;M109 145 C82 119 82 75 119 12 C109 57 157 83 151 123 C143 148 121 158 109 145Z;M109 145 C67 116 99 67 108 27 C119 65 169 73 143 125 C135 147 119 158 109 145Z;M109 145 C78 119 96 77 121 17 C112 58 151 89 154 119 C155 143 124 160 109 145Z;M109 145 C72 111 88 71 115 23 C116 61 164 79 146 126 C136 150 120 157 109 145Z;M109 145 C74 115 91 69 113 20 C113 60 162 77 147 122 C139 146 122 159 109 145Z"/>
+</path>
+<path id="midFlame" d="M109 142 C87 113 107 83 117 61 C118 93 143 102 132 132 Q122 151 109 142Z" fill="url(#fire)" stroke="#292723" stroke-width="3">
+ <animate attributeName="d" dur="1.95s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.28;.62;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="M109 142 C87 113 107 83 117 61 C118 93 143 102 132 132 Q122 151 109 142Z;M109 142 C91 115 101 87 121 55 C116 91 148 106 130 134 Q119 151 109 142Z;M109 142 C82 111 112 78 114 66 C126 96 138 104 135 131 Q123 151 109 142Z;M109 142 C87 113 107 83 117 61 C118 93 143 102 132 132 Q122 151 109 142Z"/>
+</path>
+<path id="innerFlame" d="M112 137 C103 117 118 99 122 87 C125 111 137 119 126 137Z" fill="#fff8e6" stroke="#39362f" stroke-width="2">
+ <animate attributeName="d" dur="1.35s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.3;.7;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="M112 137 C103 117 118 99 122 87 C125 111 137 119 126 137Z;M112 137 C105 119 115 101 125 82 C123 108 139 121 126 137Z;M112 137 C99 115 120 102 119 91 C130 113 134 120 126 137Z;M112 137 C103 117 118 99 122 87 C125 111 137 119 126 137Z"/>
+</path>
 <g clip-path="url(#flameClip)" stroke="#282722" stroke-width="2" opacity=".8"><path d="M82 130 l42 -94 M91 143 l45 -99 M106 149 l42 -91 M121 151 l35 -75 M76 112 l42 -79"/></g></g></g>
 <path d="M105 145 q-8 8 -2 14 M116 148 q8 6 4 13" stroke="#ddd2bc" stroke-width="2" fill="none"/>
 </svg></div><div class="time" id="time">60:00</div><div class="status" id="status">EN ATTENTE</div><div class="burntrack"><div id="burnbar"></div></div>
