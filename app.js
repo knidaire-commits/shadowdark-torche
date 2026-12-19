@@ -8,18 +8,19 @@ function hexMix(a,b,t){
  return '#'+pa.map((v,i)=>Math.round(v+(pb[i]-v)*t).toString(16).padStart(2,'0')).join('');
 }
 function flamePalette(fraction){
- // Du blanc chaud au jaune, puis orange et rouge au fil de l'heure.
+ // Changements volontairement francs et lisibles au cours de l'heure.
  const stops=[
-  [1.00,'#fff7e5','#fffdf2','#ffe8b0','#fff0d2'],
-  [0.66,'#ffe18a','#fff0b7','#ffbd55','#ffd77e'],
-  [0.33,'#ff9b36','#ffd08a','#f47b25','#ff9b36'],
-  [0.00,'#c93620','#f27a35','#9f2418','#d94a25']
+  [1.00,'#fffdf2','#ffffff','#fff0c4','#fff8e6'],
+  [0.75,'#fff0a0','#fff8d5','#ffd46b','#ffe7a0'],
+  [0.50,'#ffbd4a','#ffe0a0','#ff982f','#ffbd4a'],
+  [0.25,'#f47724','#ffb15a','#e65320','#f47724'],
+  [0.00,'#c9271c','#ff6832','#8f1714','#c9271c']
  ];
  for(let i=0;i<stops.length-1;i++){
   const hi=stops[i],lo=stops[i+1];
   if(fraction<=hi[0]&&fraction>=lo[0]){
    const t=(hi[0]-fraction)/(hi[0]-lo[0]);
-   return [1,2,3,4].map((n)=>hexMix(hi[n],lo[n],t));
+   return [1,2,3,4].map(n=>hexMix(hi[n],lo[n],t));
   }
  }
  return stops[stops.length-1].slice(1);
@@ -41,10 +42,10 @@ function display(s){
  $("fireStop2").setAttribute("stop-color",halo);
  glow.style.background=`radial-gradient(ellipse, ${halo}55 0%, ${outer}22 38%, transparent 72%)`;
  // La flamme garde presque toute sa hauteur jusqu'à la fin : elle change surtout de couleur.
- glow.style.opacity=s.lit?Math.max(.12,.28+.52*fraction):0;
+ glow.style.opacity=s.lit?Math.max(.18,.42+.48*fraction):0;
  flame.style.opacity=s.lit?1:0;
  flame.style.transformOrigin="110px 145px";
- flame.style.transform=`scale(1, ${.85+.15*fraction})`;
+ flame.style.transform=`scale(1, ${.94+.06*fraction})`;
  $("roleLabel").textContent=role==="gm"?"ÉCRAN DU MAÎTRE DU JEU":"ÉCRAN JOUEUR";
 }
 function applyRoleView(asGM){

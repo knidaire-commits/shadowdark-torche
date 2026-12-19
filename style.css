@@ -22,14 +22,25 @@ input{min-width:0;width:100%;background:#090908;border:1px solid #625b50;color:#
 .torch{height:310px;max-width:100%;z-index:1;filter:drop-shadow(0 7px 10px #000);overflow:visible}
 .glow{position:absolute;width:190px;height:220px;background:radial-gradient(ellipse,#d8c49a22 0,transparent 70%);filter:blur(14px);transition:opacity 1s}
 #flameGroup{transition:transform 1s ease,opacity 1s ease}
-/* Animation de secours CSS + transitions de couleur. Le mouvement principal est en SVG SMIL. */
-#flameFlicker{transform-box:fill-box;transform-origin:50% 100%;will-change:transform}
-#outerFlame,#innerFlame{transition:fill 3s linear;}
-.glow{animation:glow-natural 1.7s ease-in-out infinite alternate;will-change:opacity,filter,transform}
+/* Animation CSS appliquée au groupe SVG : vacillement ample et irrégulier. */
+#flameFlicker{transform-box:fill-box;transform-origin:50% 100%;animation:flame-dance 1.35s ease-in-out infinite;will-change:transform;}
+#outerFlame{transform-box:fill-box;transform-origin:50% 100%;animation:flame-breathe 1.05s ease-in-out infinite alternate;}
+#innerFlame{transform-box:fill-box;transform-origin:50% 100%;animation:core-flicker .72s ease-in-out infinite alternate;}
+#outerFlame,#innerFlame{transition:fill 1.2s ease;}
+.glow{animation:glow-natural 1.15s ease-in-out infinite alternate;will-change:opacity,filter,transform;}
+@keyframes flame-dance{
+  0%{transform:rotate(-4deg) skewX(-1deg) scaleX(.97)}
+  22%{transform:rotate(2.5deg) skewX(1deg) scaleX(1.04)}
+  48%{transform:rotate(-2deg) skewX(-.5deg) scaleX(.98)}
+  73%{transform:rotate(4deg) skewX(1.3deg) scaleX(1.03)}
+  100%{transform:rotate(-4deg) skewX(-1deg) scaleX(.97)}
+}
+@keyframes flame-breathe{from{transform:scaleY(.94) scaleX(1.02)}to{transform:scaleY(1.06) scaleX(.97)}}
+@keyframes core-flicker{from{transform:scale(.92,1.04) translateY(1px)}to{transform:scale(1.08,.96) translateY(-2px)}}
 @keyframes glow-natural{
-  0%{filter:blur(13px);transform:scale(.94);opacity:.58}
-  50%{filter:blur(18px);transform:scale(1.05);opacity:.9}
-  100%{filter:blur(15px);transform:scale(1.1);opacity:.7}
+  0%{filter:blur(12px);transform:scale(.88);opacity:.55}
+  50%{filter:blur(19px);transform:scale(1.12);opacity:1}
+  100%{filter:blur(14px);transform:scale(.96);opacity:.68}
 }
 .time{text-align:center;font:700 46px Cinzel,serif;letter-spacing:3px;color:#e4ddce;text-shadow:0 0 18px #b8a98b44}
 .status{text-align:center;margin:8px 0 16px}.burntrack{height:5px;background:#302e28;border:1px solid #716858;margin:0 5px 22px}.burntrack div{height:100%;width:100%;background:linear-gradient(90deg,#777064,#e0d4bd);transition:width 1s linear}
