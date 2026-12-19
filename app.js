@@ -2,6 +2,28 @@ const $=id=>document.getElementById(id);
 let room=null,token=null,role="player",poll=null,localState={remaining:3600000,running:false,lit:true};
 const api=async(path,data)=>{const r=await fetch(path,{method:data?"POST":"GET",headers:data?{"Content-Type":"application/json"}:{},body:data?JSON.stringify(data):undefined});const j=await r.json();if(!r.ok)throw Error(j.error||"Erreur réseau");return j};
 function showMsg(id,msg){$(id).textContent=msg||""}
+function hexMix(a,b,t){
+ const pa=[parseInt(a.slice(1,3),16),parseInt(a.slice(3,5),16),parseInt(a.slice(5,7),16)];
+ const pb=[parseInt(b.slice(1,3),16),parseInt(b.slice(3,5),16),parseInt(b.slice(5,7),16)];
+ return '#'+pa.map((v,i)=>Math.round(v+(pb[i]-v)*t).toString(16).padStart(2,'0')).join('');
+}
+function flamePalette(fraction){
+ // Du blanc chaud au jaune, puis orange et rouge au fil de l'heure.
+ const stops=[
+  [1.00,'#fff7e5','#fffdf2','#ffe8b0','#fff0d2'],
+  [0.66,'#ffe18a','#fff0b7','#ffbd55','#ffd77e'],
+  [0.33,'#ff9b36','#ffd08a','#f47b25','#ff9b36'],
+  [0.00,'#c93620','#f27a35','#9f2418','#d94a25']
+ ];
+ for(let i=0;i<stops.length-1;i++){
+  const hi=stops[i],lo=stops[i+1];
+  if(fraction<=hi[0]&&fraction>=lo[0]){
+   const t=(hi[0]-fraction)/(hi[0]-lo[0]);
+   return [1,2,3,4].map((n)=>hexMix(hi[n],lo[n],t));
+  }
+ }
+ return stops[stops.length-1].slice(1);
+}
 function display(s){
  localState=s;
  const fraction=Math.max(0,Math.min(1,s.remaining/3600000));
@@ -9,11 +31,20 @@ function display(s){
  $("time").textContent=m+":"+ss;
  $("status").textContent=!s.lit?"TORCHE ÉTEINTE":s.running?"LA FLAMME VACILLE":"EN PAUSE";
  $("burnbar").style.width=(fraction*100)+"%";
- $("glow").style.opacity=s.lit?Math.max(0.04,fraction):0;
+ const glow=$("glow");
  const flame=$("flameGroup");
- flame.style.opacity=s.lit?Math.max(0,fraction):0;
+ const [outer,core,mid,halo]=flamePalette(fraction);
+ $("outerFlame").setAttribute("fill",outer);
+ $("innerFlame").setAttribute("fill",core);
+ $("fireStop0").setAttribute("stop-color",core);
+ $("fireStop1").setAttribute("stop-color",mid);
+ $("fireStop2").setAttribute("stop-color",halo);
+ glow.style.background=`radial-gradient(ellipse, ${halo}55 0%, ${outer}22 38%, transparent 72%)`;
+ // La flamme garde presque toute sa hauteur jusqu'à la fin : elle change surtout de couleur.
+ glow.style.opacity=s.lit?Math.max(.12,.28+.52*fraction):0;
+ flame.style.opacity=s.lit?1:0;
  flame.style.transformOrigin="110px 145px";
- flame.style.transform=`scale(1, ${Math.max(.06,.18+.82*fraction)})`;
+ flame.style.transform=`scale(1, ${.82+.18*fraction})`;
  $("roleLabel").textContent=role==="gm"?"ÉCRAN DU MAÎTRE DU JEU":"ÉCRAN JOUEUR";
 }
 function applyRoleView(asGM){
