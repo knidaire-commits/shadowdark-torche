@@ -44,7 +44,7 @@ function display(s){
  glow.style.opacity=s.lit?Math.max(.12,.28+.52*fraction):0;
  flame.style.opacity=s.lit?1:0;
  flame.style.transformOrigin="110px 145px";
- flame.style.transform=`scale(1, ${.82+.18*fraction})`;
+ flame.style.transform=`scale(1, ${.85+.15*fraction})`;
  $("roleLabel").textContent=role==="gm"?"ÉCRAN DU MAÎTRE DU JEU":"ÉCRAN JOUEUR";
 }
 function applyRoleView(asGM){

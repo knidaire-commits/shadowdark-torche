@@ -27,9 +27,9 @@
 <path d="M82 153 Q68 130 82 110 Q97 121 110 107 Q128 124 146 105 Q159 133 139 158Z" fill="#292723" stroke="#080807" stroke-width="5"/>
 <path d="M83 139 l13 -12 7 12 12 -16 8 15 15 -13 6 17" fill="none" stroke="#c6bba4" stroke-width="2" stroke-opacity=".7"/>
 <!-- flamme animée -->
-<g id="flameGroup"><g id="flameFlicker"><path id="outerFlame" d="M109 145 C74 115 91 69 113 20 C113 60 162 77 147 122 C139 146 122 159 109 145Z" fill="#fff1ce" stroke="#080807" stroke-width="6"/>
+<g id="flameGroup"><g id="flameFlicker"><animateTransform attributeName="transform" type="rotate" values="-2.8 112 145; 1.9 112 145; -1.4 112 145; 2.5 112 145; -2.8 112 145" keyTimes="0;0.24;0.51;0.76;1" dur="2.35s" repeatCount="indefinite"/><path id="outerFlame" d="M109 145 C74 115 91 69 113 20 C113 60 162 77 147 122 C139 146 122 159 109 145Z" fill="#fff1ce" stroke="#080807" stroke-width="6"/>
 <path d="M109 142 C87 113 107 83 117 61 C118 93 143 102 132 132 Q122 151 109 142Z" fill="url(#fire)" stroke="#292723" stroke-width="3"/>
-<path id="innerFlame" d="M112 137 C103 117 118 99 122 87 C125 111 137 119 126 137Z" fill="#fff8e6" stroke="#39362f" stroke-width="2"/>
+<path id="innerFlame" d="M112 137 C103 117 118 99 122 87 C125 111 137 119 126 137Z" fill="#fff8e6" stroke="#39362f" stroke-width="2"><animateTransform attributeName="transform" type="scale" values="1 1; 1.07 0.96; 0.96 1.04; 1.04 0.98; 1 1" dur="1.25s" repeatCount="indefinite" additive="sum"/></path>
 <g clip-path="url(#flameClip)" stroke="#282722" stroke-width="2" opacity=".8"><path d="M82 130 l42 -94 M91 143 l45 -99 M106 149 l42 -91 M121 151 l35 -75 M76 112 l42 -79"/></g></g></g>
 <path d="M105 145 q-8 8 -2 14 M116 148 q8 6 4 13" stroke="#ddd2bc" stroke-width="2" fill="none"/>
 </svg></div><div class="time" id="time">60:00</div><div class="status" id="status">EN ATTENTE</div><div class="burntrack"><div id="burnbar"></div></div>
