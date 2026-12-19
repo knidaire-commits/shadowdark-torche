@@ -21,7 +21,7 @@ input{min-width:0;width:100%;background:#090908;border:1px solid #625b50;color:#
 .torch-stage{height:320px;display:grid;place-items:center;position:relative;margin:8px auto 0}
 .torch{height:310px;max-width:100%;z-index:1;filter:drop-shadow(0 7px 10px #000);overflow:visible}
 .glow{position:absolute;width:190px;height:220px;background:radial-gradient(ellipse,#d8c49a22 0,transparent 70%);filter:blur(14px);transition:opacity 1s}
-#flameGroup{transition:transform 1s ease,opacity 1s ease}
+#flameGroup{transition:transform 1s ease}
 /* Le vacillement est animé nativement dans le SVG pour une meilleure compatibilité mobile. */
 #outerFlame,#innerFlame{transition:fill 1.2s ease;}
 .glow{animation:glow-natural 1.15s ease-in-out infinite alternate;will-change:opacity,filter,transform;}

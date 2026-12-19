@@ -9,7 +9,7 @@ const publicDir = path.join(__dirname, "public");
 function code(){ let s=""; do { s=String(Math.floor(100000+Math.random()*900000)); } while(rooms.has(s)); return s; }
 function json(res, status, data){res.writeHead(status,{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","Access-Control-Allow-Origin":"*"});res.end(JSON.stringify(data));}
 function body(req){return new Promise((resolve,reject)=>{let b="";req.on("data",c=>{b+=c;if(b.length>10000) reject(new Error("too large"));});req.on("end",()=>{try{resolve(JSON.parse(b||"{}"));}catch(e){reject(e);}});});}
-function snapshot(r){ const now=Date.now(); let remaining=r.remaining; if(r.running) remaining=Math.max(0, remaining-(now-r.updatedAt)); if(remaining===0) r.running=false; r.remaining=remaining; r.updatedAt=now; return {remaining:Math.ceil(remaining),running:r.running,lit:r.lit,updatedAt:now};}
+function snapshot(r){ const now=Date.now(); let remaining=r.remaining; if(r.running) remaining=Math.max(0, remaining-(now-r.updatedAt)); if(remaining===0){ r.running=false; r.lit=false; } r.remaining=remaining; r.updatedAt=now; return {remaining:Math.ceil(remaining),running:r.running,lit:r.lit,updatedAt:now};}
 const app=http.createServer(async(req,res)=>{
   const u=new URL(req.url,"http://localhost");
   if(req.method==="OPTIONS"){res.writeHead(204,{"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Content-Type","Access-Control-Allow-Methods":"GET,POST,OPTIONS"});return res.end();}

@@ -44,9 +44,11 @@ function display(s){
  $("fireStop1").setAttribute("stop-color",mid);
  $("fireStop2").setAttribute("stop-color",halo);
  glow.style.background=`radial-gradient(ellipse, ${halo}55 0%, ${outer}22 38%, transparent 72%)`;
- // La flamme garde presque toute sa hauteur jusqu'à la fin : elle change surtout de couleur.
- glow.style.opacity=s.lit?Math.max(.18,.42+.48*fraction):0;
- flame.style.opacity=s.lit?1:0;
+ // La flamme conserve sa taille pendant la combustion, puis disparaît instantanément à zéro.
+ const burning = Boolean(s.lit) && s.remaining > 0;
+ glow.style.opacity=burning?Math.max(.18,.42+.48*fraction):0;
+ flame.style.display=burning?"":"none";
+ flame.style.opacity=burning?1:0;
  flame.style.transformOrigin="110px 145px";
  flame.style.transform=`scale(1, ${.94+.06*fraction})`;
  $("roleLabel").textContent=role==="gm"?"ÉCRAN DU MAÎTRE DU JEU":"ÉCRAN JOUEUR";
