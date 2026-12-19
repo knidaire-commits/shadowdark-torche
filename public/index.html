@@ -8,8 +8,31 @@
 <p id="homeMsg" class="message"></p></section>
 <section id="game" class="panel hidden">
 <div class="roomline"><span id="roleLabel">ÉCRAN JOUEUR</span><span>PARTIE <b id="roomCode">------</b></span></div>
-<div class="torch-stage"><div class="glow" id="glow"></div><svg class="torch" viewBox="0 0 220 360" role="img" aria-label="Illustration d'une torche enflammée"><defs><linearGradient id="wood" x2="1"><stop stop-color="#4b3020"/><stop offset=".5" stop-color="#a47745"/><stop offset="1" stop-color="#332015"/></linearGradient><radialGradient id="fire"><stop stop-color="#fff3bd"/><stop offset=".35" stop-color="#f6a33d"/><stop offset="1" stop-color="#a73518" stop-opacity=".1"/></radialGradient></defs><path d="M92 124 L128 124 L147 332 Q110 348 73 332Z" fill="url(#wood)" stroke="#1b100b" stroke-width="7"/><path d="M83 171 Q111 184 137 169 M78 202 Q110 216 141 199" fill="none" stroke="#24150e" stroke-width="7"/><path d="M110 139 C51 102 83 43 112 13 C114 57 164 69 143 119 C134 142 122 149 110 139Z" fill="#9c351b" stroke="#27140d" stroke-width="5"/><path d="M111 128 C84 99 111 68 119 50 C121 82 148 93 129 125Z" fill="url(#fire)"/><path id="flameCore" d="M111 121 C99 103 116 84 120 75 C121 96 138 104 126 124Z" fill="#fff0b0"/><path d="M65 154 Q110 168 155 151" fill="none" stroke="#d0a56b" stroke-width="8"/></svg></div>
-<div class="time" id="time">60:00</div><div class="status" id="status">EN ATTENTE</div><div class="burntrack"><div id="burnbar"></div></div>
+<div class="torch-stage"><div class="glow" id="glow"></div><svg class="torch" viewBox="0 0 220 390" role="img" aria-label="Torche gravée qui se consume progressivement">
+<defs>
+ <linearGradient id="wood" x1="0" x2="1"><stop stop-color="#171614"/><stop offset=".22" stop-color="#777064"/><stop offset=".48" stop-color="#292723"/><stop offset=".78" stop-color="#625b50"/><stop offset="1" stop-color="#11100f"/></linearGradient>
+ <linearGradient id="iron" x1="0" x2="1"><stop stop-color="#171716"/><stop offset=".5" stop-color="#b5aa92"/><stop offset="1" stop-color="#242321"/></linearGradient>
+ <radialGradient id="fire"><stop stop-color="#fff5d8"/><stop offset=".28" stop-color="#d8c49a"/><stop offset=".68" stop-color="#8d8069"/><stop offset="1" stop-color="#292723" stop-opacity=".1"/></radialGradient>
+ <clipPath id="flameClip"><path d="M109 145 C74 115 91 69 113 20 C113 60 162 77 147 122 C139 146 122 159 109 145Z"/></clipPath>
+</defs>
+<!-- poignée gravée -->
+<path d="M91 139 L129 139 L151 365 Q111 382 69 365Z" fill="url(#wood)" stroke="#0b0b0a" stroke-width="8"/>
+<path d="M88 166 Q111 177 135 164 M83 202 Q111 216 140 199 M79 244 Q111 257 145 241 M75 287 Q111 300 149 284 M72 330 Q111 344 151 327" fill="none" stroke="#11110f" stroke-width="5"/>
+<path d="M94 155 L105 365 M119 154 L132 367 M82 188 l12 8 m-8 39 13 9 m-17 39 13 9 m-16 39 13 9 M133 184 l-9 10 m14 35 -11 9 m15 31 -12 9 m17 30 -13 9" stroke="#d0c5ad" stroke-opacity=".48" stroke-width="1.5" fill="none"/>
+<path d="M104 228 q-13 9 -2 17 q11 6 16 -5 q4 -10 -14 -12 M111 308 q-12 8 -2 14" fill="none" stroke="#0c0c0b" stroke-width="3"/>
+<!-- liens métalliques -->
+<path d="M68 153 Q110 170 152 151 L155 164 Q111 184 66 166Z M70 344 Q111 360 150 341 L153 354 Q111 375 68 358Z" fill="url(#iron)" stroke="#0b0b0a" stroke-width="4"/>
+<path d="M76 157 l5 5 m12 0 5 5 m12 -2 5 4 m12 -5 5 2 m12 -8 5 1 M76 349 l5 5 m14 1 4 4 m13 -2 5 3 m13 -6 5 2 m10 -9 5 1" stroke="#171614" stroke-width="2"/>
+<!-- tissu brûlant -->
+<path d="M82 153 Q68 130 82 110 Q97 121 110 107 Q128 124 146 105 Q159 133 139 158Z" fill="#292723" stroke="#080807" stroke-width="5"/>
+<path d="M83 139 l13 -12 7 12 12 -16 8 15 15 -13 6 17" fill="none" stroke="#c6bba4" stroke-width="2" stroke-opacity=".7"/>
+<!-- flamme animée -->
+<g id="flameGroup"><path d="M109 145 C74 115 91 69 113 20 C113 60 162 77 147 122 C139 146 122 159 109 145Z" fill="#cfc3aa" stroke="#080807" stroke-width="6"/>
+<path d="M109 142 C87 113 107 83 117 61 C118 93 143 102 132 132 Q122 151 109 142Z" fill="url(#fire)" stroke="#292723" stroke-width="3"/>
+<path d="M112 137 C103 117 118 99 122 87 C125 111 137 119 126 137Z" fill="#f2ead8" stroke="#39362f" stroke-width="2"/>
+<g clip-path="url(#flameClip)" stroke="#282722" stroke-width="2" opacity=".8"><path d="M82 130 l42 -94 M91 143 l45 -99 M106 149 l42 -91 M121 151 l35 -75 M76 112 l42 -79"/></g></g>
+<path d="M105 145 q-8 8 -2 14 M116 148 q8 6 4 13" stroke="#ddd2bc" stroke-width="2" fill="none"/>
+</svg></div><div class="time" id="time">60:00</div><div class="status" id="status">EN ATTENTE</div><div class="burntrack"><div id="burnbar"></div></div>
 <div id="gmControls" class="controls hidden"><div class="buttons"><button id="start" class="primary">Démarrer</button><button id="pause" class="secondary">Pause</button><button id="relight" class="secondary">Nouvelle torche</button><button id="extinguish" class="danger">Éteindre</button></div><div class="adjust"><label for="minutes">AJUSTER LE TEMPS (MINUTES)</label><div class="joinrow"><input id="minutes" type="number" min="0" max="180" value="60"><button id="adjust" class="secondary">Appliquer</button></div></div></div>
 <p class="footnote" id="footnote">L'écran se met à jour automatiquement.</p><button id="leave" class="link">Quitter l'écran</button><p id="gameMsg" class="message"></p></section>
 <footer>GARDE LA FLAMME VIVANTE</footer></main><script src="/app.js"></script></body></html>
